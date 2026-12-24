@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", "Scheherazade New", "Geeza Pro", serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Amiri", "Tahoma", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-emerald-deep: #0B3D2E;
+  --color-emerald-primary: #0F4C3A;
+  --color-emerald-soft: #1B6B52;
+  --color-emerald-night: #062119;
+  --color-emerald-surface: #0D2D23;
+  --color-emerald-card: #11382C;
+  --color-gold-antique: #B99135;
+  --color-gold-light: #D4B263;
+  --color-gold-pale: #F2E8CF;
+  --color-cream: #F9F6EF;
+  --color-cream-muted: #F1ECE1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F9F6EF;
+    color: #16241E;
+  }
+
+  html.dark {
+    background-color: #062119;
+    color: #F4EFE6;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(185, 145, 53, 0.28);
+    color: inherit;
+  }
+}
+
+.font-arabic-script {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.05;
+}
+
+.font-urdu-script {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.35;
+}
+
+.islamic-lattice-light {
+  background-image:
+    radial-gradient(circle at 25px 25px, rgba(15, 76, 58, 0.045) 1.5px, transparent 1.5px),
+    linear-gradient(45deg, rgba(185, 145, 53, 0.03) 25%, transparent 25%, transparent 75%, rgba(185, 145, 53, 0.03) 75%),
+    linear-gradient(-45deg, rgba(185, 145, 53, 0.03) 25%, transparent 25%, transparent 75%, rgba(185, 145, 53, 0.03) 75%);
+  background-size: 50px 50px, 50px 50px, 50px 50px;
+}
+
+.dark .islamic-lattice-light {
+  background-image:
+    radial-gradient(circle at 25px 25px, rgba(212, 178, 99, 0.07) 1.25px, transparent 1.25px),
+    linear-gradient(45deg, rgba(212, 178, 99, 0.03) 25%, transparent 25%, transparent 75%, rgba(212, 178, 99, 0.03) 75%),
+    linear-gradient(-45deg, rgba(212, 178, 99, 0.03) 25%, transparent 25%, transparent 75%, rgba(212, 178, 99, 0.03) 75%);
+  background-size: 50px 50px, 50px 50px, 50px 50px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 76, 58, 0.22);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(212, 178, 99, 0.24);
+}
